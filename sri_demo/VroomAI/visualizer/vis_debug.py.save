@@ -1,0 +1,37 @@
+import open3d as o3d
+import numpy as np
+import argparse
+import matplotlib.pyplot as plt
+import time
+import cv2
+from depthmap_tools import npy_to_ply
+import ecal.core.core as ecal_core
+from ecal.core.publisher import ProtoPublisher
+import ecal.core.core as ecal_core
+from ecal.core.subscriber import ProtoSubscriber
+import pathlib as Path
+import pickle
+import os, sys
+
+sys.path.append(str(Path.Path(__file__).absolute().parent)+"/")
+print("getting the path-------------------")
+print(str(Path.Path(__file__).absolute().parent)+"/")
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+print("Base dir--- ",BASE_DIR)
+sys.path.append(BASE_DIR)
+
+print(sys.path)
+
+import proto_messages.schemas.proto.data_pb2 as _data
+
+
+class debugger:
+
+      def __init__(self):
+
+       ecal_core.initialize(sys.argv,"visualize debugger")
+       self.subscriber1 = ProtoSubscriber("bounding_boxes",_data.Data)
+       self.subscriber1.set_callback(self.callback_topic1)
+
+          

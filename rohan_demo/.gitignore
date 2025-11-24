@@ -1,0 +1,12 @@
+# Ignore virtual environments
+depth_venv/
+venv/
+env/
+
+# Ignore large model weights
+*.pth
+*.pt
+*.onnx
+
+# Ignore large videos
+*.mp4
